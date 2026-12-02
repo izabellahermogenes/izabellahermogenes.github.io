@@ -201,9 +201,7 @@
         .browser img {
             width: 100%;
             display: block;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            background: #e8e8e8;
+            background: #0a0a0a;
         }
         .hero-visual { flex: 1; min-width: 280px; }
 
@@ -286,7 +284,9 @@
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 40px 32px;
+            align-items: start;
         }
+        .shot-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
         .shot-item { display: flex; flex-direction: column; gap: 14px; align-items: center; }
         .shot-item .browser { width: 100%; }
         .mockup-label {
@@ -330,6 +330,29 @@
         .arch-item:hover { border-color: #2c2c2c; transform: translateY(-2px); }
         .arch-item-title { font-size: 0.9rem; font-weight: 500; color: #2c2c2c; margin-bottom: 4px; }
         .arch-item-sub { font-size: 0.8rem; color: #888; }
+
+
+        /* ── Insights & notes ── */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .insight-list li { align-items: flex-start; padding: 10px 0; line-height: 1.55; }
+        .insight-list li::before { margin-top: 9px; }
+        .insight-list li strong { color: #2c2c2c; font-weight: 600; }
+        .notes-section {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 80px;
+        }
+        .notes-section .overview-list { margin-top: 32px; }
+        .notes-credit { margin-top: 24px; font-size: 0.8rem; color: #999; }
+        @media (max-width: 900px) { .insight-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .notes-section { padding: 32px 24px; } }
 
         /* ── CTA ── */
         .cta-section {
@@ -437,7 +460,7 @@
             <div class="hero-visual">
                 <div class="browser">
                     <div class="browser-bar"><span></span><span></span><span></span></div>
-                    <img src="images/netflix.png" alt="Netflix dashboard overview">
+                    <img src="images/Netflix/overview.png" alt="Netflix dashboard overview">
                 </div>
             </div>
         </section>
@@ -476,90 +499,160 @@
             </div>
         </div>
 
-        <!-- Section 01 — Overview & Trends -->
         <section class="feature-section">
             <div class="section-heading">
                 <span class="section-number">01</span>
-                <h2 class="section-title">Overview &amp; Trends</h2>
+                <h2 class="section-title">Catalog &amp; Growth</h2>
             </div>
             <div class="shot-grid">
                 <div class="shot-item">
                     <div class="browser">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/overview.png" alt="Overview screen">
+                        <img src="images/Netflix/catalog-growth.png" alt="Top genres and catalog growth">
                     </div>
-                    <span class="mockup-label">Catalog Overview</span>
+                    <span class="mockup-label">Top Genres &amp; Titles Added Per Year</span>
                 </div>
                 <div class="shot-item">
                     <div class="browser">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/growth.png" alt="Growth over time chart">
+                        <img src="images/Netflix/genre-heatmap.png" alt="Genre heatmap and release year charts">
                     </div>
-                    <span class="mockup-label">Growth Over Time</span>
+                    <span class="mockup-label">Genres by Year Added</span>
+                </div>
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/runtimes.png" alt="Runtime and season distributions">
+                    </div>
+                    <span class="mockup-label">Runtimes, Seasons &amp; Release Years</span>
                 </div>
             </div>
         </section>
 
-        <!-- Section 02 — Deep Dives -->
         <section class="feature-section">
             <div class="section-heading">
                 <span class="section-number">02</span>
-                <h2 class="section-title">Genres, Countries &amp; Ratings</h2>
+                <h2 class="section-title">Countries &amp; People</h2>
             </div>
             <div class="shot-grid">
                 <div class="shot-item">
                     <div class="browser">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/genres.png" alt="Genres chart">
+                        <img src="images/Netflix/countries-genres.png" alt="Country ranking and genre treemap">
                     </div>
-                    <span class="mockup-label">Genres</span>
+                    <span class="mockup-label">Country Ranking &amp; Genre Landscape</span>
                 </div>
                 <div class="shot-item">
                     <div class="browser">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/countries.png" alt="Countries chart">
+                        <img src="images/Netflix/map-directors-cast.png" alt="World map, top directors and cast">
                     </div>
-                    <span class="mockup-label">Countries</span>
-                </div>
-                <div class="shot-item">
-                    <div class="browser">
-                        <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/ratings.png" alt="Ratings chart">
-                    </div>
-                    <span class="mockup-label">Ratings</span>
-                </div>
-                <div class="shot-item">
-                    <div class="browser">
-                        <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/stats.png" alt="Statistical testing">
-                    </div>
-                    <span class="mockup-label">Statistical Testing</span>
+                    <span class="mockup-label">World Map, Directors &amp; Cast</span>
                 </div>
             </div>
         </section>
 
-        <!-- Section 03 — Archive -->
         <section class="feature-section">
             <div class="section-heading">
                 <span class="section-number">03</span>
+                <h2 class="section-title">Audience &amp; Ratings</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/ratings.png" alt="Ratings breakdown">
+                    </div>
+                    <span class="mockup-label">Who Is It For?</span>
+                </div>
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/rating-table-proof.png" alt="Rating table and proof chart">
+                    </div>
+                    <span class="mockup-label">Rating vs Content Type</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Statistical Testing</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/statistical-tests.png" alt="Statistical testing results">
+                    </div>
+                    <span class="mockup-label">Mann-Whitney Test, Confidence Interval &amp; Correlation</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">05</span>
                 <h2 class="section-title">Title Archive</h2>
             </div>
             <div class="shot-grid">
                 <div class="shot-item">
                     <div class="browser">
                         <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/filters.png" alt="Live filters">
+                        <img src="images/Netflix/find-a-title.png" alt="Searchable title archive">
                     </div>
-                    <span class="mockup-label">Live Filters</span>
-                </div>
-                <div class="shot-item">
-                    <div class="browser">
-                        <div class="browser-bar"><span></span><span></span><span></span></div>
-                        <img src="images/Netflix/archive.png" alt="Searchable archive">
-                    </div>
-                    <span class="mockup-label">Searchable Archive</span>
+                    <span class="mockup-label">Find a Title</span>
                 </div>
             </div>
+        </section>
+
+        <!-- Business questions & conclusions -->
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">insights</span>
+                <h2 class="section-title">Business Questions &amp; Conclusions</h2>
+            </div>
+            <div class="insight-grid">
+                <div class="overview-card">
+                    <div class="overview-number">Questions</div>
+                    <div class="overview-title">What this page answers</div>
+                    <ul class="overview-list insight-list">
+                        <li>How much of the catalog is movies vs TV shows?</li>
+                        <li>Which countries and genres dominate?</li>
+                        <li>Who is the content aimed at (maturity ratings)?</li>
+                        <li>When was the most content added, and how old is it when it arrives?</li>
+                    </ul>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-number">Findings</div>
+                    <div class="overview-title">What the full dataset showed</div>
+                    <ul class="overview-list insight-list">
+                        <li><span><strong>Movies vs TV shows:</strong> movies are about 69.6% of titles and TV shows about 30.4%.</span></li>
+                        <li><span><strong>Countries and genres:</strong> the United States and India lead; International Movies and Dramas are the most common genres.</span></li>
+                        <li><span><strong>Audience:</strong> TV-MA is the most common rating (about 36%), but TV-14 and TV-PG show teen and family content too.</span></li>
+                        <li><span><strong>Growth:</strong> additions rose from 429 in 2016 to a peak of 2,016 in 2019. Movies took a median of 2 years to reach Netflix; TV shows arrived in the same year.</span></li>
+                        <li><span><strong>Data quality:</strong> director is missing for about 30% of titles, and three durations were stored in the rating column and fixed.</span></li>
+                        <li><span><strong>Limits:</strong> this is catalog metadata, not viewing activity, licensing cost or profit, so it cannot show which titles are most watched.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data notes -->
+        <section class="notes-section">
+            <div class="section-heading" style="margin-bottom:0;">
+                <span class="section-number">notes</span>
+                <h2 class="section-title">Data Notes &amp; Interpretation</h2>
+            </div>
+            <ul class="overview-list insight-list">
+                <li>The page uses the cleaned CSV exported from the analysis notebook; it does not repeat the cleaning pipeline.</li>
+                <li>Original release year and Netflix addition year are different measures.</li>
+                <li>Movie runtime is analyzed in minutes, while TV-show duration is analyzed in seasons.</li>
+                <li>A title may have several listed countries and genres, so those charts show associations rather than mutually exclusive totals.</li>
+                <li>This dataset describes catalog metadata, not viewership, popularity, revenue, or audience satisfaction.</li>
+            </ul>
+            <p class="notes-credit">Heading font: Bebas Neue (SIL Open Font License), embedded in the dashboard.</p>
         </section>
 
         <!-- Pipeline -->
@@ -573,7 +666,7 @@
                     <div class="arch-col-title">Data</div>
                     <div class="arch-item">
                         <div class="arch-item-title">Netflix Titles Dataset</div>
-                        <div class="arch-item-sub">Raw CSV catalog</div>
+                        <div class="arch-item-sub">8,807 titles · 122 countries</div>
                     </div>
                     <div class="arch-item">
                         <div class="arch-item-title">Cleaning &amp; Enrichment</div>

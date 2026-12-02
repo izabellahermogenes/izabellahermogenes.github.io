@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Titles Dashboard — Izabella Hermogenes</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f8f8;
+        }
+
+        /* ── Nav ── */
+        .nav {
+            background-color: #2c2c2c;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            height: 70px;
+            position: relative;
+        }
+        .logo {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border: 2px solid white;
+            border-radius: 50%;
+        }
+        .nav-center {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .nav-menu { display: flex; list-style: none; gap: 50px; align-items: center; }
+        .nav-link {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            padding: 10px 0;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active { color: white; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 5px; left: 0;
+            width: 0; height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+        .social-links { display: flex; gap: 20px; }
+        .social-link {
+            color: #ccc;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-link:hover { color: white; transform: translateY(-2px); }
+
+        /* ── Main ── */
+        .main-content {
+            margin-top: 70px;
+            padding: 60px 0 80px;
+            animation: fadeIn 0.8s ease-out;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+        /* ── Hero ── */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 90px;
+            flex-wrap: wrap;
+        }
+        .hero-text { flex: 1; min-width: 280px; }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: #2c2c2c; }
+        .project-label {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #666;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 18px;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 300;
+            color: #2c2c2c;
+            letter-spacing: -0.02em;
+            margin-bottom: 18px;
+            line-height: 1.15;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            max-width: 480px;
+        }
+        .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+        .tag {
+            background: white;
+            border: 1.5px solid #e0e0e0;
+            color: #555;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        .hero-links { display: flex; gap: 16px; flex-wrap: wrap; }
+        .btn-primary {
+            display: inline-block;
+            padding: 12px 28px;
+            background: #2c2c2c;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover { background: #555; transform: translateY(-2px); }
+        .btn-secondary {
+            display: inline-block;
+            padding: 12px 28px;
+            background: white;
+            color: #2c2c2c;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border: 2px solid #e0e0e0;
+            transition: all 0.3s ease;
+        }
+        .btn-secondary:hover { border-color: #2c2c2c; transform: translateY(-2px); }
+
+        /* ── Browser frame (replaces phone mockups) ── */
+        .browser {
+            background: #1a1a1a;
+            border-radius: 14px;
+            border: 3px solid #3a3a3a;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.22);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .browser:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 36px 64px rgba(0,0,0,0.28);
+        }
+        .browser-bar {
+            height: 26px;
+            background: #2c2c2c;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 12px;
+        }
+        .browser-bar span {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #555;
+        }
+        .browser img {
+            width: 100%;
+            display: block;
+            background: #0a0a0a;
+        }
+        .hero-visual { flex: 1; min-width: 280px; }
+
+        /* ── Overview cards ── */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 90px;
+        }
+        .overview-card {
+            background: white;
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .overview-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+        .overview-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+        .overview-title {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #2c2c2c;
+            margin-bottom: 16px;
+        }
+        .overview-list { list-style: none; }
+        .overview-list li {
+            font-size: 0.9rem;
+            color: #666;
+            padding: 5px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .overview-list li:last-child { border-bottom: none; }
+        .overview-list li::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            background: #2c2c2c;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        /* ── Section headings ── */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .section-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #f0f0f0;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 300;
+            color: #2c2c2c;
+            letter-spacing: -0.01em;
+        }
+
+        /* ── Screenshot sections ── */
+        .feature-section { margin-bottom: 100px; }
+        .shot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px 32px;
+            align-items: start;
+        }
+        .shot-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        .shot-item { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+        .shot-item .browser { width: 100%; }
+        .mockup-label {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #888;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
+        /* ── Pipeline ── */
+        .arch-section {
+            background: white;
+            border-radius: 24px;
+            padding: 56px 48px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 80px;
+        }
+        .arch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-top: 48px;
+        }
+        .arch-col { display: flex; flex-direction: column; gap: 12px; }
+        .arch-col-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 4px;
+        }
+        .arch-item {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 14px 16px;
+            border: 1.5px solid #f0f0f0;
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .arch-item:hover { border-color: #2c2c2c; transform: translateY(-2px); }
+        .arch-item-title { font-size: 0.9rem; font-weight: 500; color: #2c2c2c; margin-bottom: 4px; }
+        .arch-item-sub { font-size: 0.8rem; color: #888; }
+
+
+        /* ── Insights & notes ── */
+        .insight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 24px;
+            align-items: start;
+        }
+        .insight-list li { align-items: flex-start; padding: 10px 0; line-height: 1.55; }
+        .insight-list li::before { margin-top: 9px; }
+        .insight-list li strong { color: #2c2c2c; font-weight: 600; }
+        .notes-section {
+            background: white;
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 80px;
+        }
+        .notes-section .overview-list { margin-top: 32px; }
+        .notes-credit { margin-top: 24px; font-size: 0.8rem; color: #999; }
+        @media (max-width: 900px) { .insight-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) { .notes-section { padding: 32px 24px; } }
+
+        /* ── CTA ── */
+        .cta-section {
+            text-align: center;
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .cta-title { font-size: 2.2rem; font-weight: 300; color: #2c2c2c; margin-bottom: 16px; }
+        .cta-text { font-size: 1.1rem; color: #666; margin-bottom: 28px; }
+
+        /* ── Footer ── */
+        footer { font-size: 12px; padding: 20px 85px; text-align: left; color: #666; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .overview-grid, .arch-grid, .shot-grid { grid-template-columns: 1fr; }
+            .hero { gap: 40px; }
+        }
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; height: auto; padding: 20px; }
+            .nav-center { position: relative; left: auto; transform: none; margin-bottom: 10px; }
+            .nav-menu { gap: 20px; flex-direction: column; }
+            .social-links { margin-top: 10px; }
+            .main-content { margin-top: 140px; }
+            .hero-title { font-size: 2.4rem; }
+            .arch-section { padding: 32px 24px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+    <div class="nav-container">
+        <a href="index.html" class="logo">IH</a>
+        <div class="nav-center">
+            <ul class="nav-menu">
+                <li><a href="about.html" class="nav-link">about</a></li>
+                <li><a href="portfolio.html" class="nav-link active">portfolio</a></li>
+                <li><a href="contact.html" class="nav-link">contact</a></li>
+            </ul>
+        </div>
+        <div class="social-links">
+            <a href="https://github.com/izabellahermogenes" class="social-link" target="_blank" title="GitHub">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                </svg>
+            </a>
+            <a href="https://linkedin.com/in/izabella-hermogenes/" class="social-link" target="_blank" title="LinkedIn">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                    <rect width="4" height="12" x="2" y="9"/>
+                    <circle cx="4" cy="4" r="2"/>
+                </svg>
+            </a>
+            <a href="https://instagram.com/izahermogenes" class="social-link" target="_blank" title="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                </svg>
+            </a>
+            <a href="https://www.tiktok.com/@saabdh" class="social-link" target="_blank" title="TikTok">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.8217 5.1344C16.0886 4.29394 15.6479 3.19805 15.6479 2H14.7293M16.8217 5.1344C17.4898 5.90063 18.3944 6.45788 19.4245 6.67608C19.7446 6.74574 20.0786 6.78293 20.4266 6.78293V10.2191C18.645 10.2191 16.9932 9.64801 15.6477 8.68211V15.6707C15.6477 19.1627 12.8082 22 9.32386 22C7.50043 22 5.85334 21.2198 4.69806 19.98C3.64486 18.847 2.99994 17.3331 2.99994 15.6707C2.99994 12.2298 5.75592 9.42509 9.17073 9.35079M16.8217 5.1344C16.8039 5.12276 16.7861 5.11101 16.7684 5.09914M6.9855 17.3517C6.64217 16.8781 6.43802 16.2977 6.43802 15.6661C6.43802 14.0734 7.73249 12.7778 9.32394 12.7778C9.62087 12.7778 9.9085 12.8288 10.1776 12.9124V9.40192C9.89921 9.36473 9.61622 9.34149 9.32394 9.34149C9.27287 9.34149 8.86177 9.36884 8.81073 9.36884M14.7244 2H12.2097L12.2051 15.7775C12.1494 17.3192 10.8781 18.5591 9.32386 18.5591C8.35878 18.5591 7.50971 18.0808 6.98079 17.3564" stroke="currentColor" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<main class="main-content">
+    <div class="container">
+
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-text">
+                <a href="portfolio.html" class="back-link">← Back to portfolio</a>
+                <span class="project-label">Data &amp; Analytics</span>
+                <h1 class="hero-title">Netflix Titles Dashboard</h1>
+                <p class="hero-desc">
+                    An interactive exploratory data analysis of the Netflix catalog, built in Streamlit. I cleaned and enriched the raw data, then explored genres, countries, ratings, and growth over time with live filters, statistical testing, and a searchable title archive.
+                </p>
+                <div class="hero-tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">Plotly</span>
+                    <span class="tag">Streamlit</span>
+                    <span class="tag">SciPy</span>
+                    <span class="tag">EDA</span>
+                </div>
+                <div class="hero-links">
+                    <a href="https://github.com/izabellahermogenes/NetflixEDA" class="btn-primary" target="_blank">View on GitHub</a>
+                    <!-- Replace # with your live Streamlit URL when it's deployed -->
+                    <a href="#" class="btn-secondary" target="_blank">Live Dashboard</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="browser">
+                    <div class="browser-bar"><span></span><span></span><span></span></div>
+                    <img src="images/Netflix/overview.png" alt="Netflix dashboard overview">
+                </div>
+            </div>
+        </section>
+
+        <!-- Overview cards -->
+        <div class="overview-grid">
+            <div class="overview-card">
+                <div class="overview-number">01</div>
+                <div class="overview-title">Data Preparation</div>
+                <ul class="overview-list">
+                    <li>Raw catalog cleaning</li>
+                    <li>Missing value handling</li>
+                    <li>Feature enrichment</li>
+                    <li>Date &amp; genre parsing</li>
+                </ul>
+            </div>
+            <div class="overview-card">
+                <div class="overview-number">02</div>
+                <div class="overview-title">Exploration</div>
+                <ul class="overview-list">
+                    <li>Genres &amp; countries</li>
+                    <li>Ratings breakdown</li>
+                    <li>Growth over time</li>
+                    <li>Movies vs. TV shows</li>
+                </ul>
+            </div>
+            <div class="overview-card">
+                <div class="overview-number">03</div>
+                <div class="overview-title">Interactivity</div>
+                <ul class="overview-list">
+                    <li>Live sidebar filters</li>
+                    <li>Statistical testing</li>
+                    <li>Searchable title archive</li>
+                    <li>Plotly charts</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">01</span>
+                <h2 class="section-title">Catalog &amp; Growth</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/catalog-growth.png" alt="Top genres and catalog growth">
+                    </div>
+                    <span class="mockup-label">Top Genres &amp; Titles Added Per Year</span>
+                </div>
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/genre-heatmap.png" alt="Genre heatmap and release year charts">
+                    </div>
+                    <span class="mockup-label">Genres by Year Added</span>
+                </div>
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/runtimes.png" alt="Runtime and season distributions">
+                    </div>
+                    <span class="mockup-label">Runtimes, Seasons &amp; Release Years</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Countries &amp; People</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/countries-genres.png" alt="Country ranking and genre treemap">
+                    </div>
+                    <span class="mockup-label">Country Ranking &amp; Genre Landscape</span>
+                </div>
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/map-directors-cast.png" alt="World map, top directors and cast">
+                    </div>
+                    <span class="mockup-label">World Map, Directors &amp; Cast</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Audience &amp; Ratings</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/ratings.png" alt="Ratings breakdown">
+                    </div>
+                    <span class="mockup-label">Who Is It For?</span>
+                </div>
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/rating-table-proof.png" alt="Rating table and proof chart">
+                    </div>
+                    <span class="mockup-label">Rating vs Content Type</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Statistical Testing</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/statistical-tests.png" alt="Statistical testing results">
+                    </div>
+                    <span class="mockup-label">Mann-Whitney Test, Confidence Interval &amp; Correlation</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">05</span>
+                <h2 class="section-title">Title Archive</h2>
+            </div>
+            <div class="shot-grid">
+                <div class="shot-item">
+                    <div class="browser">
+                        <div class="browser-bar"><span></span><span></span><span></span></div>
+                        <img src="images/Netflix/find-a-title.png" alt="Searchable title archive">
+                    </div>
+                    <span class="mockup-label">Find a Title</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business questions & conclusions -->
+        <section class="feature-section">
+            <div class="section-heading">
+                <span class="section-number">insights</span>
+                <h2 class="section-title">Business Questions &amp; Conclusions</h2>
+            </div>
+            <div class="insight-grid">
+                <div class="overview-card">
+                    <div class="overview-number">Questions</div>
+                    <div class="overview-title">What this page answers</div>
+                    <ul class="overview-list insight-list">
+                        <li>How much of the catalog is movies vs TV shows?</li>
+                        <li>Which countries and genres dominate?</li>
+                        <li>Who is the content aimed at (maturity ratings)?</li>
+                        <li>When was the most content added, and how old is it when it arrives?</li>
+                    </ul>
+                </div>
+                <div class="overview-card">
+                    <div class="overview-number">Findings</div>
+                    <div class="overview-title">What the full dataset showed</div>
+                    <ul class="overview-list insight-list">
+                        <li><span><strong>Movies vs TV shows:</strong> movies are about 69.6% of titles and TV shows about 30.4%.</span></li>
+                        <li><span><strong>Countries and genres:</strong> the United States and India lead; International Movies and Dramas are the most common genres.</span></li>
+                        <li><span><strong>Audience:</strong> TV-MA is the most common rating (about 36%), but TV-14 and TV-PG show teen and family content too.</span></li>
+                        <li><span><strong>Growth:</strong> additions rose from 429 in 2016 to a peak of 2,016 in 2019. Movies took a median of 2 years to reach Netflix; TV shows arrived in the same year.</span></li>
+                        <li><span><strong>Data quality:</strong> director is missing for about 30% of titles, and three durations were stored in the rating column and fixed.</span></li>
+                        <li><span><strong>Limits:</strong> this is catalog metadata, not viewing activity, licensing cost or profit, so it cannot show which titles are most watched.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data notes -->
+        <section class="notes-section">
+            <div class="section-heading" style="margin-bottom:0;">
+                <span class="section-number">notes</span>
+                <h2 class="section-title">Data Notes &amp; Interpretation</h2>
+            </div>
+            <ul class="overview-list insight-list">
+                <li>The page uses the cleaned CSV exported from the analysis notebook; it does not repeat the cleaning pipeline.</li>
+                <li>Original release year and Netflix addition year are different measures.</li>
+                <li>Movie runtime is analyzed in minutes, while TV-show duration is analyzed in seasons.</li>
+                <li>A title may have several listed countries and genres, so those charts show associations rather than mutually exclusive totals.</li>
+                <li>This dataset describes catalog metadata, not viewership, popularity, revenue, or audience satisfaction.</li>
+            </ul>
+            <p class="notes-credit">Heading font: Bebas Neue (SIL Open Font License), embedded in the dashboard.</p>
+        </section>
+
+        <!-- Pipeline -->
+        <section class="arch-section">
+            <div class="section-heading" style="margin-bottom:0;">
+                <span class="section-number">flow</span>
+                <h2 class="section-title">Analysis Pipeline</h2>
+            </div>
+            <div class="arch-grid">
+                <div class="arch-col">
+                    <div class="arch-col-title">Data</div>
+                    <div class="arch-item">
+                        <div class="arch-item-title">Netflix Titles Dataset</div>
+                        <div class="arch-item-sub">8,807 titles · 122 countries</div>
+                    </div>
+                    <div class="arch-item">
+                        <div class="arch-item-title">Cleaning &amp; Enrichment</div>
+                        <div class="arch-item-sub">Pandas</div>
+                    </div>
+                </div>
+                <div class="arch-col">
+                    <div class="arch-col-title">Analysis</div>
+                    <div class="arch-item">
+                        <div class="arch-item-title">Exploration</div>
+                        <div class="arch-item-sub">Genres · Countries · Ratings</div>
+                    </div>
+                    <div class="arch-item">
+                        <div class="arch-item-title">Statistical Testing</div>
+                        <div class="arch-item-sub">SciPy</div>
+                    </div>
+                </div>
+                <div class="arch-col">
+                    <div class="arch-col-title">Presentation</div>
+                    <div class="arch-item">
+                        <div class="arch-item-title">Visualizations</div>
+                        <div class="arch-item-sub">Plotly</div>
+                    </div>
+                    <div class="arch-item">
+                        <div class="arch-item-title">Dashboard</div>
+                        <div class="arch-item-sub">Streamlit</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section">
+            <h2 class="cta-title">Interested in this project?</h2>
+            <p class="cta-text">Check out the full source code or get in touch to learn more.</p>
+            <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                <a href="https://github.com/izabellahermogenes/NetflixEDA" class="btn-primary" target="_blank">View on GitHub</a>
+                <a href="contact.html" class="btn-secondary">Get In Touch</a>
+            </div>
+        </section>
+
+    </div>
+</main>
+
+<footer>©️ 2025 Izabella Hermogenes</footer>
+
+</body>
+</html>
